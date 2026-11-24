@@ -1,0 +1,18 @@
+{
+    "status": "success",
+    "dataset": "Crop_Yield",
+    "total_rows": 999769,
+    "train_rows": 699838,
+    "validation_rows": 149965,
+    "test_rows": 149966,
+    "duplicates_removed": 0,
+    "invalid_negative_yields_removed": 231,
+    "artifacts": {
+        "cleaned_csv": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\cleaned_datasets\\cleaned_crop_yield.csv",
+        "train_csv": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\cleaned_datasets\\train_crop_yield.csv",
+        "validation_csv": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\cleaned_datasets\\validation_crop_yield.csv",
+        "test_csv": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\cleaned_datasets\\test_crop_yield.csv",
+        "preprocessor": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\metadata\\tabular_preprocessor.joblib",
+        "delivered_to_yield_agent": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\data\\processed"
+    }
+}

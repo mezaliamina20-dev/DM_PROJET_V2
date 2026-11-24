@@ -1,0 +1,7 @@
+# CODEOWNERS
+# Only the owner (@mezaliamina20-dev) can approve changes to these 3 agent directories:
+
+/agents/data_preprocessing_agent/   @mezaliamina20-dev
+/agents/disease_agent/               @mezaliamina20-dev
+/agents/yield_agent/                 @mezaliamina20-dev
+

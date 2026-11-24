@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+env/
+.env
+ENV/
+
+# Large Datasets & Raw Data (DO NOT PUSH TO GITHUB - >100MB limit)
+datasets/
+datasets/*
+*.csv
+!agents/data_preprocessing_agent/outputs/cleaned_datasets/**/transformed_features_sample.csv
+
+# Heavy Model Weights (>100MB)
+*.pth
+*.pt
+*.h5
+*.onnx
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
