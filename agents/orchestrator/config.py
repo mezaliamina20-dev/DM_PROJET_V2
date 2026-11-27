@@ -32,12 +32,24 @@ LOGS_DIR     = OUTPUTS_DIR / "logs"
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
-# ── LLM configuration ─────────────────────────────────────────────────────────
-LLM_MODEL       = "gemini-1.5-flash"   # Gemini model to use for summarisation
-LLM_TEMPERATURE = 0.0                  # Deterministic output for agronomic advice
-
-# API key — set GOOGLE_API_KEY in your environment before running
+# ── Auto-load GOOGLE_API_KEY from .env if present ─────────────────────────────
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+if not GOOGLE_API_KEY and (PROJECT_ROOT / ".env").exists():
+    try:
+        with open(PROJECT_ROOT / ".env", "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("GOOGLE_API_KEY="):
+                    GOOGLE_API_KEY = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    os.environ["GOOGLE_API_KEY"] = GOOGLE_API_KEY
+                    break
+    except Exception:
+        pass
+
+# ── LLM configuration ─────────────────────────────────────────────────────────
+LLM_MODEL       = "gemini-3.5-flash"   # Primary high-speed Gemini model
+FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+LLM_TEMPERATURE = 0.2                  # Deterministic with slight natural fluidity
 
 # ── Treatment classes (must match Agent 4 label encoder) ─────────────────────
 TREATMENT_CLASSES = [

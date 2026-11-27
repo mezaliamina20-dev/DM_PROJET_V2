@@ -2,7 +2,6 @@
 Disease Detection Agent (Agent 2)
 Precision Agriculture Multi-Agent System
 Inference & Serving Agent: Uses the ResNet9 model trained in disease_cnn.ipynb
-Does NOT re-train: loads saved weights and provides real-time diagnosis.
 """
 
 import os
@@ -38,10 +37,11 @@ from .config import (
 
 
 # ============================================================
-# 1. RESNET9 MODEL ARCHITECTURE (MATCHES NOTEBOOK)
+# 1. RESNET9 MODEL ARCHITECTURE 
 # ============================================================
 
 def ConvBlock(in_channels, out_channels, pool=False):
+    """Convolution block: Conv → BatchNorm → ReLU [→ MaxPool2d(4)]."""
     layers = [
         nn.Conv2d(in_channels, out_channels, kernel_size=3, padding=1),
         nn.BatchNorm2d(out_channels),
@@ -52,24 +52,57 @@ def ConvBlock(in_channels, out_channels, pool=False):
     return nn.Sequential(*layers)
 
 
-class ResNet9(nn.Module):
+class ImageClassificationBase(nn.Module):
+    """Mixin that matches the notebook's training/validation step interface."""
+    def training_step(self, batch):
+        images, labels = batch
+        out = self(images)
+        return F.cross_entropy(out, labels)
+
+    def validation_step(self, batch):
+        images, labels = batch
+        out = self(images)
+        loss = F.cross_entropy(out, labels)
+        _, preds = torch.max(out, dim=1)
+        acc = torch.tensor(torch.sum(preds == labels).item() / len(preds))
+        return {'val_loss': loss.detach(), 'val_accuracy': acc}
+
+    def validation_epoch_end(self, outputs):
+        batch_losses = [x['val_loss'] for x in outputs]
+        batch_acc    = [x['val_accuracy'] for x in outputs]
+        return {
+            'val_loss':     torch.stack(batch_losses).mean(),
+            'val_accuracy': torch.stack(batch_acc).mean(),
+        }
+
+    def epoch_end(self, epoch, result):
+        print(
+            f"Epoch [{epoch}]  lr: {result['lrs'][-1]:.5f}  "
+            f"train_loss: {result['train_loss']:.4f}  "
+            f"val_loss: {result['val_loss']:.4f}  "
+            f"val_acc: {result['val_accuracy']:.4f}"
+        )
+
+
+class ResNet9(ImageClassificationBase):
     """
-    ResNet9 architecture matching the model trained in disease_cnn.ipynb.
+    ResNet9 architecture — EXACTLY matches disease_cnn.ipynb Cell 18.
+    Constructor param is `num_diseases` to stay in sync with notebook.
     """
-    def __init__(self, in_channels: int = 3, num_classes: int = 23):
+    def __init__(self, in_channels: int = 3, num_diseases: int = 38):
         super().__init__()
         self.conv1 = ConvBlock(in_channels, 64)
         self.conv2 = ConvBlock(64, 128, pool=True)
-        self.res1 = nn.Sequential(ConvBlock(128, 128), ConvBlock(128, 128))
+        self.res1  = nn.Sequential(ConvBlock(128, 128), ConvBlock(128, 128))
 
         self.conv3 = ConvBlock(128, 256, pool=True)
         self.conv4 = ConvBlock(256, 512, pool=True)
-        self.res2 = nn.Sequential(ConvBlock(512, 512), ConvBlock(512, 512))
+        self.res2  = nn.Sequential(ConvBlock(512, 512), ConvBlock(512, 512))
 
         self.classifier = nn.Sequential(
             nn.MaxPool2d(4),
             nn.Flatten(),
-            nn.Linear(512, num_classes),
+            nn.Linear(512, num_diseases),
         )
 
     def forward(self, xb):
@@ -79,8 +112,7 @@ class ResNet9(nn.Module):
         out = self.conv3(out)
         out = self.conv4(out)
         out = self.res2(out) + out
-        out = self.classifier(out)
-        return out
+        return self.classifier(out)
 
 
 # ============================================================
@@ -100,6 +132,8 @@ def preprocess_image(image_input, img_size: int = IMG_SIZE):
         raise ValueError(f"Unsupported image input type: {type(image_input)}")
 
     if HAS_TORCHVISION:
+        # Must match notebook base_transform exactly:
+        # Resize → ToTensor (no Normalize, notebook also has no Normalize on base_transform)
         transform = transforms.Compose([
             transforms.Resize((img_size, img_size)),
             transforms.ToTensor(),
@@ -132,36 +166,52 @@ class DiseaseAgent:
         else:
             self.device = torch.device(device)
 
-        # 1. Load class labels
+        # 1. Load class labels FIRST so num_classes is known
         self.classes = []
         self.idx_to_label = {}
         self.label_to_idx = {}
         self._load_label_map()
 
-        # 2. Initialize and load model
-        self.num_classes = len(self.classes) if self.classes else 23
-        self.model = ResNet9(in_channels=3, num_classes=self.num_classes).to(self.device)
+        # 2. Initialize model — default to 38 (current dataset) unless label map says otherwise
+        self.num_classes = len(self.classes) if self.classes else 38
+        self.model = ResNet9(in_channels=3, num_diseases=self.num_classes).to(self.device)
         self._load_trained_weights()
         self.model.eval()
 
     def _load_label_map(self):
-        target_map = self.label_map_path
-        if hasattr(self, "num_classes") and self.num_classes == 23 and (MODEL_DIR / "label_map_23.json").exists():
-            target_map = MODEL_DIR / "label_map_23.json"
-        elif hasattr(self, "num_classes") and self.num_classes == 38 and (MODEL_DIR / "label_map_38.json").exists():
-            target_map = MODEL_DIR / "label_map_38.json"
-
-        if target_map.exists():
+        """
+        Load label_map.json written by disease_cnn.ipynb Cell 34.
+        Notebook saves: { "label_to_idx": {...}, "idx_to_label": {"0": "...", ...} }
+        The local label_map.json also has a top-level "classes" list.
+        """
+        if self.label_map_path.exists():
             try:
-                with open(target_map, "r", encoding="utf-8") as f:
+                with open(self.label_map_path, "r", encoding="utf-8") as f:
                     data = json.load(f)
-                    self.classes = data.get("classes", [])
-                    self.idx_to_label = {int(k): v for k, v in data.get("idx_to_label", {}).items()}
-                    self.label_to_idx = data.get("label_to_idx", {})
+                self.label_to_idx = data.get("label_to_idx", {})
+                self.idx_to_label = {int(k): v for k, v in data.get("idx_to_label", {}).items()}
+                # Rebuild classes list from idx_to_label (sorted by index), fallback to label_to_idx keys
+                if self.idx_to_label:
+                    self.classes = [self.idx_to_label[i] for i in sorted(self.idx_to_label)]
+                elif "classes" in data:
+                    self.classes = data["classes"]
+                    # Rebuild idx_to_label from classes if missing
+                    if not self.idx_to_label:
+                        self.idx_to_label = {i: c for i, c in enumerate(self.classes)}
+                        self.label_to_idx = {c: i for i, c in enumerate(self.classes)}
+                print(f"[DiseaseAgent] Label map loaded: {len(self.classes)} classes")
             except Exception as e:
                 print(f"[DiseaseAgent] Warning loading label map: {e}")
+        else:
+            print(f"[DiseaseAgent] label_map.json not found at {self.label_map_path}")
 
     def _load_trained_weights(self):
+        """
+        Load model weights. Priority:
+          1. trained_model.pth      (state_dict — preferred)
+          2. trained_model_complete.pth  (full pickled model)
+        Auto-detects num_diseases from the checkpoint's classifier layer.
+        """
         # Look for weights in order of priority:
         candidate_paths = [
             self.weights_path,
@@ -181,11 +231,15 @@ class DiseaseAgent:
                             self.model.load_state_dict(loaded_model)
                     else:
                         state_dict = torch.load(p, map_location=self.device, weights_only=True)
+                        # Auto-detect num_diseases from the saved classifier weight shape
                         if "classifier.2.weight" in state_dict:
                             ckpt_classes = state_dict["classifier.2.weight"].shape[0]
-                            self.num_classes = ckpt_classes
-                            self.model = ResNet9(in_channels=3, num_classes=ckpt_classes).to(self.device)
-                            self._load_label_map()
+                            if ckpt_classes != self.num_classes:
+                                print(f"[DiseaseAgent] Checkpoint has {ckpt_classes} classes; rebuilding model.")
+                                self.num_classes = ckpt_classes
+                                self.model = ResNet9(in_channels=3, num_diseases=ckpt_classes).to(self.device)
+                                # Also reload label map if a versioned file exists
+                                self._load_label_map()
                         self.model.load_state_dict(state_dict)
                     print(f"[DiseaseAgent] Loaded trained weights from: {p.name} ({self.num_classes} classes)")
                     loaded = True
@@ -233,6 +287,16 @@ class DiseaseAgent:
             top3.append({"class": c_name, "confidence_pct": round(c_prob, 2)})
 
         img_name = Path(image_input).name if isinstance(image_input, (str, Path)) else "in_memory_image"
+        # ── Confidence threshold: flag leaves that may be outside the 38 trained classes ──
+        LOW_CONFIDENCE_THRESHOLD = 70.0   # below this → model is uncertain
+        low_confidence_note = None
+        if confidence < LOW_CONFIDENCE_THRESHOLD:
+            low_confidence_note = (
+                f"Low confidence ({confidence:.1f}% < {LOW_CONFIDENCE_THRESHOLD}%): "
+                f"this leaf may be outside the 38 trained classes. "
+                f"Diagnosis should be treated as indicative only."
+            )
+
         result = {
             "status": "success",
             "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -244,6 +308,7 @@ class DiseaseAgent:
             "confidence_pct": round(confidence, 2),
             "is_healthy": is_healthy,
             "top_predictions": top3,
+            "low_confidence_note": low_confidence_note,   # None when confidence ≥ 70%
         }
 
         if save:

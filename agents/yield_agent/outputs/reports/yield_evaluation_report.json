@@ -2,10 +2,10 @@
     "status": "success",
     "model": "CropYieldLSTM",
     "dataset_source": {
-        "train": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\data\\processed\\train_crop_yield.csv",
-        "validation": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\data\\processed\\validation_crop_yield.csv",
-        "test": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\data\\processed\\test_crop_yield.csv",
-        "preprocessor": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\metadata\\tabular_preprocessor.joblib"
+        "train": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\yield_agent\\data\\processed\\train_crop_yield.csv",
+        "validation": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\yield_agent\\data\\processed\\validation_crop_yield.csv",
+        "test": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\yield_agent\\data\\processed\\test_crop_yield.csv",
+        "preprocessor": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\data_preprocessing_agent\\outputs\\metadata\\tabular_preprocessor.joblib"
     },
     "dataset_splits": {
         "train_rows": 699838,
@@ -33,7 +33,7 @@
         "test_r2": 0.91
     },
     "artifacts": {
-        "model_weights": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\model\\trained_model.pth",
-        "model_config": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\yield_agent\\model\\model_config.json"
+        "model_weights": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\yield_agent\\model\\trained_model.pth",
+        "model_config": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\yield_agent\\model\\model_config.json"
     }
 }

@@ -133,29 +133,22 @@ def run_tabular_preprocessing():
     crop_cleaned_dir = CLEANED_PATH / "Crop_Yield"
     crop_cleaned_dir.mkdir(parents=True, exist_ok=True)
 
-    cleaned_csv = CLEANED_PATH / "cleaned_crop_yield.csv"
-    train_csv = CLEANED_PATH / "train_crop_yield.csv"
-    val_csv = CLEANED_PATH / "validation_crop_yield.csv"
-    test_csv = CLEANED_PATH / "test_crop_yield.csv"
+    cleaned_csv = crop_cleaned_dir / "cleaned_crop_yield.csv"
+    train_csv = crop_cleaned_dir / "train_crop_yield.csv"
+    val_csv = crop_cleaned_dir / "validation_crop_yield.csv"
+    test_csv = crop_cleaned_dir / "test_crop_yield.csv"
 
     df.to_csv(cleaned_csv, index=False)
     train_df.to_csv(train_csv, index=False)
     val_df.to_csv(val_csv, index=False)
     test_df.to_csv(test_csv, index=False)
 
-    # Also save into the dedicated Crop_Yield folder
-    df.to_csv(crop_cleaned_dir / "cleaned_crop_yield.csv", index=False)
-    train_df.to_csv(crop_cleaned_dir / "train_crop_yield.csv", index=False)
-    val_df.to_csv(crop_cleaned_dir / "validation_crop_yield.csv", index=False)
-    test_df.to_csv(crop_cleaned_dir / "test_crop_yield.csv", index=False)
-
     # Deliver all splits to Yield Agent
     YIELD_DATA_PATH.mkdir(parents=True, exist_ok=True)
-    yield_dest = YIELD_DATA_PATH / "cleaned_crop_yield.csv"
-    shutil.copy2(cleaned_csv, yield_dest)
-    shutil.copy2(crop_cleaned_dir / "train_crop_yield.csv", YIELD_DATA_PATH / "train_crop_yield.csv")
-    shutil.copy2(crop_cleaned_dir / "validation_crop_yield.csv", YIELD_DATA_PATH / "validation_crop_yield.csv")
-    shutil.copy2(crop_cleaned_dir / "test_crop_yield.csv", YIELD_DATA_PATH / "test_crop_yield.csv")
+    shutil.copy2(cleaned_csv, YIELD_DATA_PATH / "cleaned_crop_yield.csv")
+    shutil.copy2(train_csv, YIELD_DATA_PATH / "train_crop_yield.csv")
+    shutil.copy2(val_csv, YIELD_DATA_PATH / "validation_crop_yield.csv")
+    shutil.copy2(test_csv, YIELD_DATA_PATH / "test_crop_yield.csv")
 
     # Report
     tabular_report = {

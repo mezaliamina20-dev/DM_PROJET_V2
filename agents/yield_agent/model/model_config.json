@@ -17,5 +17,5 @@
     "Weather_Condition",
     "Days_to_Harvest"
   ],
-  "preprocessor": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET\\agents\\data_preprocessing_agent\\outputs\\metadata\\tabular_preprocessor.joblib"
+  "preprocessor": "C:\\Users\\DELL\\OneDrive\\Desktop\\DM_PROJET V2\\agents\\data_preprocessing_agent\\outputs\\metadata\\tabular_preprocessor.joblib"
 }
