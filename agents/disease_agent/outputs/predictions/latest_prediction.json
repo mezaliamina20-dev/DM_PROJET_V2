@@ -1,25 +1,26 @@
 {
   "status": "success",
-  "timestamp": "2026-11-27 11:58:56",
-  "image": "tmpjktf00vt.png",
-  "class_name": "Peach___Bacterial_spot",
-  "plant": "Peach",
-  "condition": "Bacterial spot",
+  "timestamp": "2026-11-28 14:08:18",
+  "image": "tmpx8miq5l7.png",
+  "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+  "plant": "Tomato",
+  "condition": "Spider mites Two-spotted spider mite",
   "health_status": "Diseased",
-  "confidence_pct": 99.98,
+  "confidence_pct": 99.99,
   "is_healthy": false,
   "top_predictions": [
     {
-      "class": "Peach___Bacterial_spot",
-      "confidence_pct": 99.98
+      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "confidence_pct": 99.99
     },
     {
-      "class": "Pepper,_bell___Bacterial_spot",
+      "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
       "confidence_pct": 0.01
     },
     {
-      "class": "Tomato___Septoria_leaf_spot",
-      "confidence_pct": 0.01
+      "class": "Tomato___Tomato_mosaic_virus",
+      "confidence_pct": 0.0
     }
-  ]
+  ],
+  "low_confidence_note": null
 }

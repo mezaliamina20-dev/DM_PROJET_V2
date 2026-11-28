@@ -1,36 +1,36 @@
 {
   "status": "success",
-  "timestamp": "2026-11-27 11:58:57",
-  "crop": "Peach",
+  "timestamp": "2026-11-28 14:08:23",
+  "crop": "Tomato",
   "diagnosis": {
-    "condition": "Bacterial spot",
-    "class_name": "Peach___Bacterial_spot",
+    "condition": "Spider mites Two-spotted spider mite",
+    "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
     "health_status": "Diseased",
-    "pathogen_type": "Bacterial",
+    "pathogen_type": "Pest_Mite",
     "disease_severity": "Moderate",
-    "diagnosis_confidence_pct": 99.98
+    "diagnosis_confidence_pct": 99.99
   },
   "yield_impact": {
-    "baseline_yield_tons_per_ha": 1.9625,
-    "estimated_yield_loss_pct": 83.65,
+    "baseline_yield_tons_per_ha": 2.0258,
+    "estimated_yield_loss_pct": 91.9,
     "economic_urgency": "High"
   },
   "recommendation": {
-    "treatment_category": "Bactericide",
+    "treatment_category": "Acaricide_Miticide",
     "decision_tree_confidence_pct": 100.0,
-    "active_substance": "Copper Hydroxide (53.8%) + Streptomycin Sulfate (optional where allowed)",
-    "product_example": "Kocide 3000 / Agrimycin",
-    "recommended_dosage": "1.5 - 2.0 kg/ha",
-    "application_method": "Foliar spray with low-pressure nozzle",
+    "active_substance": "Abamectin (1.8% EC) / Spiromesifen",
+    "product_example": "Vertimec / Oberon",
+    "recommended_dosage": "0.5 - 0.75 L/ha",
+    "application_method": "Under-leaf targeted mist spray",
     "pre_harvest_interval_days": 3,
-    "agronomic_instructions": "Protective copper-based bactericide preventing bacterial multiplication and spread in tomato/pepper crops."
+    "agronomic_instructions": "Selective miticide with translaminar activity controlling two-spotted spider mites and russet mites."
   },
   "environmental_advisory": {
     "can_spray_now": false,
     "status": "Postponed_Weather_Advisory",
-    "advisory": "APPLICATION POSTPONED: Rain wash-off risk: Rainfall is 14.0 mm (max safe: 10.0 mm) or weather is 'Sunny'. Foliar chemical will wash off before absorption.",
-    "temperature_celsius": 20.0,
-    "rainfall_mm": 14.0,
+    "advisory": "APPLICATION POSTPONED: Rain wash-off risk: Rainfall is 16.0 mm (max safe: 10.0 mm) or weather is 'Sunny'. Foliar chemical will wash off before absorption.",
+    "temperature_celsius": 22.0,
+    "rainfall_mm": 16.0,
     "weather_condition": "Sunny"
   }
 }
