@@ -1,25 +1,25 @@
 {
   "status": "success",
-  "timestamp": "2026-11-28 14:08:18",
-  "image": "tmpx8miq5l7.png",
-  "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
-  "plant": "Tomato",
-  "condition": "Spider mites Two-spotted spider mite",
-  "health_status": "Diseased",
-  "confidence_pct": 99.99,
-  "is_healthy": false,
+  "timestamp": "2026-11-28 15:13:34",
+  "image": "0055dd26-23a7-4415-ac61-e0b44ebfaf80___RS_HL 5672.JPG",
+  "class_name": "Apple___healthy",
+  "plant": "Apple",
+  "condition": "healthy",
+  "health_status": "Healthy",
+  "confidence_pct": 99.95,
+  "is_healthy": true,
   "top_predictions": [
     {
-      "class": "Tomato___Spider_mites Two-spotted_spider_mite",
-      "confidence_pct": 99.99
+      "class": "Apple___healthy",
+      "confidence_pct": 99.95
     },
     {
-      "class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "class": "Peach___healthy",
+      "confidence_pct": 0.03
+    },
+    {
+      "class": "Pepper,_bell___healthy",
       "confidence_pct": 0.01
-    },
-    {
-      "class": "Tomato___Tomato_mosaic_virus",
-      "confidence_pct": 0.0
     }
   ],
   "low_confidence_note": null

@@ -1,36 +1,36 @@
 {
   "status": "success",
-  "timestamp": "2026-11-28 14:08:23",
-  "crop": "Tomato",
+  "timestamp": "2026-11-28 15:13:35",
+  "crop": "Apple",
   "diagnosis": {
-    "condition": "Spider mites Two-spotted spider mite",
-    "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
-    "health_status": "Diseased",
-    "pathogen_type": "Pest_Mite",
-    "disease_severity": "Moderate",
-    "diagnosis_confidence_pct": 99.99
+    "condition": "healthy",
+    "class_name": "Apple___healthy",
+    "health_status": "Healthy",
+    "pathogen_type": "Healthy",
+    "disease_severity": "None",
+    "diagnosis_confidence_pct": 99.95
   },
   "yield_impact": {
-    "baseline_yield_tons_per_ha": 2.0258,
-    "estimated_yield_loss_pct": 91.9,
+    "baseline_yield_tons_per_ha": 2.0345,
+    "estimated_yield_loss_pct": 86.44,
     "economic_urgency": "High"
   },
   "recommendation": {
-    "treatment_category": "Acaricide_Miticide",
+    "treatment_category": "Chemical_Fungicide",
     "decision_tree_confidence_pct": 100.0,
-    "active_substance": "Abamectin (1.8% EC) / Spiromesifen",
-    "product_example": "Vertimec / Oberon",
-    "recommended_dosage": "0.5 - 0.75 L/ha",
-    "application_method": "Under-leaf targeted mist spray",
-    "pre_harvest_interval_days": 3,
-    "agronomic_instructions": "Selective miticide with translaminar activity controlling two-spotted spider mites and russet mites."
+    "active_substance": "Mancozeb (75% WP) or Chlorothalonil",
+    "product_example": "Dithane M-45 / Bravo 500",
+    "recommended_dosage": "2.0 - 2.5 kg/ha (diluted in 500 L water/ha)",
+    "application_method": "Foliar broadcast spray ensuring full canopy coverage",
+    "pre_harvest_interval_days": 7,
+    "agronomic_instructions": "Broad-spectrum protective contact fungicide targeting early/late blights, rusts, and fungal leaf spots."
   },
   "environmental_advisory": {
     "can_spray_now": false,
     "status": "Postponed_Weather_Advisory",
-    "advisory": "APPLICATION POSTPONED: Rain wash-off risk: Rainfall is 16.0 mm (max safe: 10.0 mm) or weather is 'Sunny'. Foliar chemical will wash off before absorption.",
+    "advisory": "APPLICATION POSTPONED: Rain wash-off risk: Rainfall is 18.0 mm (max safe: 10.0 mm) or weather is 'Sunny'. Foliar chemical will wash off before absorption.",
     "temperature_celsius": 22.0,
-    "rainfall_mm": 16.0,
+    "rainfall_mm": 18.0,
     "weather_condition": "Sunny"
   }
 }
