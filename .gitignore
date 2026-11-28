@@ -19,11 +19,17 @@ datasets/*
 *.csv
 !agents/data_preprocessing_agent/outputs/cleaned_datasets/**/transformed_features_sample.csv
 
-# Heavy Model Weights (>100MB)
+# Heavy Model Weights (>100MB) — excluded by default
+# Exceptions below: our trained models are small enough for GitHub (<50MB each)
 *.pth
 *.pt
 *.h5
 *.onnx
+
+# ── Allow specific trained model weights ──────────────────────────────────────
+!agents/disease_agent/model/trained_model.pth
+!agents/disease_agent/model/trained_model_complete.pth
+!agents/yield_agent/model/trained_model.pth
 
 # OS files
 .DS_Store
